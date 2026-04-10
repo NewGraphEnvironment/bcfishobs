@@ -6,10 +6,10 @@ Single script to build bcfishobs from scratch on any PostgreSQL with fwapg loade
 ## Phases
 
 ### Phase 1: Setup script
-- [ ] Create `scripts/setup.sh` with prerequisite validation
-- [ ] Add empty table DDL for `whse_fish.fiss_fish_obsrvtn_pnt_sp` in `scripts/source_table.sql`
-- [ ] Wire up: prereqs → migrations → load_supporting_data.sh → process.sh
-- [ ] Add verification step (count observations, report species)
+- [x] Create `scripts/setup.sh` with prerequisite validation
+- [x] Add empty table DDL for `whse_fish.fiss_fish_obsrvtn_pnt_sp` in `scripts/source_table.sql`
+- [x] Wire up: prereqs → migrations → load_supporting_data.sh → process.sh
+- [x] Add verification step (count observations, report species)
 
 ### Phase 2: Test on local Docker
 - [ ] Run setup.sh against Docker fwapg (DATABASE_URL=postgresql://postgres:postgres@localhost:5432/fwapg)
