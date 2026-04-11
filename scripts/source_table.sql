@@ -30,5 +30,5 @@ CREATE TABLE IF NOT EXISTS whse_fish.fiss_fish_obsrvtn_pnt_sp (
   trimmed_watershed_code    character varying(56),
   acat_report_url           character varying(254),
   feature_code              character varying(10),
-  geom                      geometry(Point, 3005)
+  geom                      geometry(MultiPoint, 3005)
 );

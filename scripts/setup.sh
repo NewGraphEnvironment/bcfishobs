@@ -82,23 +82,11 @@ echo "  Source table: whse_fish.fiss_fish_obsrvtn_pnt_sp"
 echo ""
 echo "=== Step 3: Run DB migrations ==="
 
+# Drop existing bcfishobs schema for clean rebuild
+"${PSQL[@]}" -c "DROP SCHEMA IF EXISTS bcfishobs CASCADE"
+
 for migration in "$REPO_DIR"/db/v*.sql; do
-  fname="$(basename "$migration")"
-  # Check if migration has already been applied by looking for bcfishobs schema
-  # v0.2.0 creates the schema, later migrations modify tables
-  if [ "$fname" = "v0.2.0.sql" ]; then
-    if "${PSQL[@]}" -t -c "SELECT 1 FROM information_schema.schemata WHERE schema_name = 'bcfishobs'" | grep -q 1; then
-      echo "  $fname: already applied (bcfishobs schema exists)"
-      continue
-    fi
-  fi
-  if [ "$fname" = "v0.3.0.sql" ]; then
-    if "${PSQL[@]}" -t -c "SELECT 1 FROM information_schema.tables WHERE table_schema = 'bcfishobs' AND table_name = 'observations'" | grep -q 1; then
-      echo "  $fname: already applied (observations table exists)"
-      continue
-    fi
-  fi
-  echo "  Running $fname..."
+  echo "  Running $(basename "$migration")..."
   "${PSQL[@]}" -f "$migration"
 done
 echo "  Migrations: complete"
